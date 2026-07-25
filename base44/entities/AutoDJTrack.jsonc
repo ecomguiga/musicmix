@@ -1,0 +1,36 @@
+{
+  "name": "AutoDJTrack",
+  "type": "object",
+  "title": "Playlist Auto DJ",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "artist": {
+      "type": "string",
+      "title": "Artista"
+    },
+    "playlist": {
+      "type": "string",
+      "title": "Playlist / Categoria"
+    },
+    "file_url": {
+      "type": "string",
+      "title": "URL do Arquivo de \u00c1udio"
+    },
+    "duration": {
+      "type": "number",
+      "title": "Dura\u00e7\u00e3o (segundos)"
+    },
+    "played_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "\u00daltima Execu\u00e7\u00e3o"
+    }
+  },
+  "required": [
+    "title",
+    "file_url"
+  ]
+}

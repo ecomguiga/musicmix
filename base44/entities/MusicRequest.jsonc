@@ -1,0 +1,37 @@
+{
+  "name": "MusicRequest",
+  "type": "object",
+  "title": "Pedidos Musicais",
+  "properties": {
+    "listener_name": {
+      "type": "string",
+      "title": "Nome do Ouvinte"
+    },
+    "song_name": {
+      "type": "string",
+      "title": "M\u00fasica Desejada"
+    },
+    "artist_name": {
+      "type": "string",
+      "title": "Artista"
+    },
+    "message": {
+      "type": "string",
+      "title": "Recado para o Locutor"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "pendente",
+        "tocado",
+        "ignorado"
+      ],
+      "default": "pendente"
+    }
+  },
+  "required": [
+    "listener_name",
+    "song_name"
+  ]
+}

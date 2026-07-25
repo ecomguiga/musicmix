@@ -1,0 +1,23 @@
+{
+  "name": "Playlist",
+  "type": "object",
+  "title": "Playlists Auto DJ",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Nome da Playlist"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descri\u00e7\u00e3o"
+    },
+    "color": {
+      "type": "string",
+      "title": "Cor de Destaque",
+      "default": "#00d4ff"
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

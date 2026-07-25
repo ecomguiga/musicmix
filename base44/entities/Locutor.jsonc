@@ -1,0 +1,44 @@
+{
+  "name": "Locutor",
+  "type": "object",
+  "title": "Locutores",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Nome do Locutor"
+    },
+    "email": {
+      "type": "string",
+      "title": "Email"
+    },
+    "phone": {
+      "type": "string",
+      "title": "Telefone"
+    },
+    "bio": {
+      "type": "string",
+      "title": "Biografia"
+    },
+    "photo_url": {
+      "type": "string",
+      "title": "URL da Foto"
+    },
+    "show_name": {
+      "type": "string",
+      "title": "Programa"
+    },
+    "can_broadcast": {
+      "type": "boolean",
+      "title": "Pode Transmitir",
+      "default": true
+    },
+    "active": {
+      "type": "boolean",
+      "title": "Ativo",
+      "default": true
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "AudienceLog",
+  "type": "object",
+  "title": "Hist\u00f3rico de Audi\u00eancia",
+  "properties": {
+    "listener_count": {
+      "type": "number",
+      "title": "Ouvintes"
+    },
+    "is_live": {
+      "type": "boolean",
+      "title": "Ao Vivo"
+    }
+  },
+  "required": [
+    "listener_count"
+  ]
+}

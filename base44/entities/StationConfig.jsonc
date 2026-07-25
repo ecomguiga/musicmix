@@ -1,0 +1,68 @@
+{
+  "name": "StationConfig",
+  "type": "object",
+  "title": "Configura\u00e7\u00f5es da Esta\u00e7\u00e3o",
+  "properties": {
+    "station_name": {
+      "type": "string",
+      "title": "Nome da Esta\u00e7\u00e3o",
+      "default": "MusicMix"
+    },
+    "slogan": {
+      "type": "string",
+      "title": "Slogan",
+      "default": "A melhor m\u00fasica est\u00e1 aqui"
+    },
+    "shoutcast_ip": {
+      "type": "string",
+      "title": "IP do Servidor Shoutcast"
+    },
+    "shoutcast_port": {
+      "type": "string",
+      "title": "Porta",
+      "default": "8000"
+    },
+    "mountpoint": {
+      "type": "string",
+      "title": "Mountpoint"
+    },
+    "stream_url": {
+      "type": "string",
+      "title": "URL Direta do Stream (opcional)"
+    },
+    "logo_url": {
+      "type": "string",
+      "title": "URL do Logo da Esta\u00e7\u00e3o"
+    },
+    "autodj_enabled": {
+      "type": "boolean",
+      "title": "Auto DJ Ativado",
+      "default": false
+    },
+    "ftp_host": {
+      "type": "string",
+      "title": "Host FTP"
+    },
+    "ftp_port": {
+      "type": "string",
+      "title": "Porta FTP",
+      "default": "21"
+    },
+    "ftp_user": {
+      "type": "string",
+      "title": "Usu\u00e1rio FTP"
+    },
+    "ftp_password": {
+      "type": "string",
+      "title": "Senha FTP"
+    },
+    "ftp_directory": {
+      "type": "string",
+      "title": "Diret\u00f3rio de M\u00eddia FTP",
+      "default": "/media"
+    }
+  },
+  "required": [
+    "station_name"
+  ]
+}

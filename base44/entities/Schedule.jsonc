@@ -1,0 +1,54 @@
+{
+  "name": "Schedule",
+  "type": "object",
+  "title": "Grade de Programa\u00e7\u00e3o",
+  "properties": {
+    "program_name": {
+      "type": "string",
+      "title": "Nome do Programa"
+    },
+    "host_name": {
+      "type": "string",
+      "title": "Locutor"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descri\u00e7\u00e3o"
+    },
+    "day_of_week": {
+      "type": "string",
+      "title": "Dia da Semana",
+      "enum": [
+        "segunda",
+        "terca",
+        "quarta",
+        "quinta",
+        "sexta",
+        "sabado",
+        "domingo"
+      ]
+    },
+    "start_time": {
+      "type": "string",
+      "title": "Hor\u00e1rio de In\u00edcio",
+      "description": "Formato HH:MM"
+    },
+    "end_time": {
+      "type": "string",
+      "title": "Hor\u00e1rio de T\u00e9rmino",
+      "description": "Formato HH:MM"
+    },
+    "color": {
+      "type": "string",
+      "title": "Cor de Destaque",
+      "default": "#00d4ff"
+    }
+  },
+  "required": [
+    "program_name",
+    "host_name",
+    "day_of_week",
+    "start_time",
+    "end_time"
+  ]
+}

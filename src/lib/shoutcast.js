@@ -1,5 +1,9 @@
 // Shoutcast integration utilities
 
+/**
+ * @param {{ shoutcast_ip?: string, shoutcast_port?: string|number, mountpoint?: string, stream_url?: string } | null | undefined} config
+ * @returns {string | null}
+ */
 export function buildStreamUrl(config) {
   if (!config) return null;
   if (config.stream_url && config.stream_url.trim()) return config.stream_url.trim();
@@ -12,16 +16,30 @@ export function buildStreamUrl(config) {
   return `${proto}://${config.shoutcast_ip.trim()}:${port}${mount}`;
 }
 
+/**
+ * @param {{ shoutcast_ip?: string, shoutcast_port?: string|number } | null | undefined} config
+ * @returns {string|null}
+ */
 function buildBase(config) {
-  if (!config) return null;
+  if (!config || !config.shoutcast_ip) return null;
   const port = config.shoutcast_port || "8000";
-  const proto = port === "443" ? "https" : "http";
+  const proto = String(port) === "443" ? "https" : "http";
   return `${proto}://${config.shoutcast_ip.trim()}:${port}`;
 }
 
 /**
  * Polls Shoutcast /7.html for metadata.
  * Returns { currentListeners, isLive, peakListeners, song } or null.
+ */
+/**
+ * @param {{ shoutcast_ip?: string, shoutcast_port?: string|number } | null | undefined} config
+ * @returns {Promise<{
+ *   currentListeners: number,
+ *   isLive: boolean,
+ *   peakListeners: number,
+ *   currentSong: string,
+ *   bitrate: number,
+ * } | null>}
  */
 export async function fetchShoutcastStats(config) {
   const base = buildBase(config);
@@ -86,6 +104,10 @@ export async function fetchShoutcastStats(config) {
 /**
  * Fetches album art from iTunes Search API (CORS-friendly).
  */
+/**
+ * @param {string} songTitle
+ * @returns {Promise<string | null>}
+ */
 export async function fetchAlbumArt(songTitle) {
   if (!songTitle || !songTitle.trim()) return null;
   try {
@@ -105,11 +127,27 @@ export async function fetchAlbumArt(songTitle) {
   return null;
 }
 
+/**
+ * @param {string} raw
+ * @returns {{ artist: string, title: string }}
+ */
 export function parseSongTitle(raw) {
-  if (!raw) return { artist: "", title: "Ao Vivo" };
-  const parts = raw.split(" - ");
-  if (parts.length >= 2) {
-    return { artist: parts[0].trim(), title: parts.slice(1).join(" - ").trim() };
+  if (!raw || !raw.trim()) {
+    return { artist: "", title: "" };
   }
-  return { artist: "", title: raw.trim() };
+
+  const normalized = raw.trim();
+  const parts = normalized
+    .split(/[-–—|\/]/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+
+  if (parts.length >= 2) {
+    return {
+      artist: parts[0],
+      title: parts.slice(1).join(" - "),
+    };
+  }
+
+  return { artist: "", title: normalized };
 }

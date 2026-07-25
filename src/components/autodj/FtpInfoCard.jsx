@@ -1,3 +1,4 @@
+// @ts-nocheck
 import React, { useState } from "react";
 import { Copy, Check, FolderUp, Eye, EyeOff, Server } from "lucide-react";
 
@@ -5,11 +6,16 @@ export default function FtpInfoCard({ config }) {
   const [copied, setCopied] = useState(null);
   const [showPass, setShowPass] = useState(false);
 
-  const copy = (field, value) => {
-    if (!value) return;
-    navigator.clipboard.writeText(value);
-    setCopied(field);
-    setTimeout(() => setCopied(null), 2000);
+  const copy = async (field, value) => {
+    if (!value || !navigator.clipboard?.writeText) return;
+
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(field);
+      setTimeout(() => setCopied(null), 2000);
+    } catch (err) {
+      console.warn("Clipboard write failed", err);
+    }
   };
 
   const fields = [
@@ -56,6 +62,7 @@ export default function FtpInfoCard({ config }) {
                 <div className="flex items-center gap-1">
                   {f.secret && (
                     <button
+                      type="button"
                       onClick={() => setShowPass(!showPass)}
                       className="rounded p-1.5 text-slate-400 hover:bg-white/5 hover:text-slate-200"
                     >
@@ -67,6 +74,7 @@ export default function FtpInfoCard({ config }) {
                     </button>
                   )}
                   <button
+                    type="button"
                     onClick={() => copy(f.key, f.value)}
                     className="rounded p-1.5 text-slate-400 hover:bg-white/5 hover:text-cyan-400"
                   >
